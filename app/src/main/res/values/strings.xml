@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">app_loan_BARRE_tom_PERDRIJAT</string>
+
+    <string name="home_title">Le 98</string>
+    <string name="home_logo_desc">Logo du 98</string>
+    <string name="home_create">Créer une table</string>
+    <string name="home_join">Rejoindre</string>
+    <string name="home_settings">Réglages</string>
 </resources>

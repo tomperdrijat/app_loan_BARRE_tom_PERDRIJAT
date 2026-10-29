@@ -1,0 +1,7 @@
+<resources>
+    <string name="home_title">The 98</string>
+    <string name="home_logo_desc">98 logo</string>
+    <string name="home_create">Create a table</string>
+    <string name="home_join">Join</string>
+    <string name="home_settings">Settings</string>
+</resources>
