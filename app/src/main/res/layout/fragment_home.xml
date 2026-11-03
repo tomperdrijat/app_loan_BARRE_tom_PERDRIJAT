@@ -37,7 +37,7 @@
             android:layout_height="56dp"
             android:backgroundTint="@color/green"
             android:text="@string/home_create"
-            android:textColor="@color/bg"
+            android:textColor="@color/on_green"
             app:cornerRadius="8dp" />
 
         <com.google.android.material.button.MaterialButton

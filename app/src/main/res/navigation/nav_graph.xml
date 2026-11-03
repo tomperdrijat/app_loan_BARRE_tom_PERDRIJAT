@@ -7,6 +7,47 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.app_loan_barre_tom_perdrijat.ui.home.HomeFragment"
-        android:label="HomeFragment" />
+        android:label="HomeFragment">
+        <action
+            android:id="@+id/action_home_to_settings"
+            app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_home_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.settings.SettingsFragment"
+        android:label="SettingsFragment">
+        <action
+            android:id="@+id/action_settings_to_account"
+            app:destination="@id/accountFragment" />
+        <action
+            android:id="@+id/action_settings_to_profile"
+            app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_settings_to_language"
+            app:destination="@id/languageFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.settings.AccountFragment"
+        android:label="AccountFragment">
+        <action
+            android:id="@+id/action_account_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/languageFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.settings.LanguageFragment"
+        android:label="LanguageFragment" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.profile.ProfileFragment"
+        android:label="ProfileFragment" />
 
 </navigation>
