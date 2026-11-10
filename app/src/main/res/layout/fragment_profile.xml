@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tv_title"
+            style="@style/TextTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/profile_title"
+            android:textSize="34sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/profile_subtitle"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp" />
+
+        <TextView
+            style="@style/TextLabel"
+            android:text="@string/profile_pseudo" />
+
+        <EditText
+            android:id="@+id/et_pseudo"
+            style="@style/Input"
+            android:autofillHints="username"
+            android:inputType="textPersonName"
+            android:maxLength="20"
+            android:maxLines="1" />
+
+        <TextView
+            style="@style/TextLabel"
+            android:text="@string/profile_sex" />
+
+        <RadioGroup
+            android:id="@+id/rg_sex"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rb_male"
+                style="@style/Option"
+                android:layout_width="0dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:button="@null"
+                android:checked="true"
+                android:gravity="center"
+                android:text="@string/profile_male" />
+
+            <RadioButton
+                android:id="@+id/rb_female"
+                style="@style/Option"
+                android:layout_width="0dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="0dp"
+                android:layout_weight="1"
+                android:button="@null"
+                android:gravity="center"
+                android:text="@string/profile_female" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/TextLabel"
+            android:text="@string/profile_weight" />
+
+        <EditText
+            android:id="@+id/et_weight"
+            style="@style/Input"
+            android:inputType="number"
+            android:maxLength="3" />
+
+        <CheckBox
+            android:id="@+id/cb_young"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/profile_young"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/profile_save"
+            app:cornerRadius="12dp" />
+
+        <TextView
+            style="@style/TextNote"
+            android:text="@string/profile_local" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btn_back"
+                style="@style/BtnBack" />
+
+            <TextView
+                android:id="@+id/tv_title"
+                style="@style/TextTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/account_title" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/TextNote"
+            android:layout_marginTop="24dp"
+            android:text="@string/account_local" />
+
+        <TextView
+            style="@style/TextLabel"
+            android:text="@string/profile_pseudo" />
+
+        <EditText
+            android:id="@+id/et_pseudo"
+            style="@style/Input"
+            android:autofillHints="username"
+            android:imeOptions="actionDone"
+            android:inputType="textPersonName"
+            android:maxLength="20"
+            android:maxLines="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_edit_profile"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/account_edit"
+            android:textColor="@color/text"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/border" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_erase"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/account_erase"
+            android:textColor="@color/red"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/red" />
+
+        <TextView
+            style="@style/TextNote"
+            android:text="@string/account_erase_note" />
+
+    </LinearLayout>
+</ScrollView>
