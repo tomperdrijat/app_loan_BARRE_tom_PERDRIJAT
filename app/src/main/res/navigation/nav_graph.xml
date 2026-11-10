@@ -14,7 +14,15 @@
         <action
             android:id="@+id/action_home_to_profile"
             app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_home_to_game_choice"
+            app:destination="@id/gameChoiceFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/gameChoiceFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.gamechoice.GameChoiceFragment"
+        android:label="GameChoiceFragment" />
 
     <fragment
         android:id="@+id/settingsFragment"

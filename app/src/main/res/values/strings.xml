@@ -9,6 +9,17 @@
     <string name="home_join">Rejoindre</string>
     <string name="home_settings">Réglages</string>
 
+    <string name="game_choice_title">Choisis un jeu</string>
+    <string name="game_98_name">Le 98</string>
+    <string name="game_98_desc">Ne dépasse jamais 98. De 3 à 8 joueurs.</string>
+    <string name="game_fuck_name">Fuck</string>
+    <string name="game_fuck_desc">Un autre jeu d\'ambiance.</string>
+    <string name="game_purple_name">Purple</string>
+    <string name="game_purple_desc">L\'épreuve des 4 cartes, seule.</string>
+    <string name="game_available">Disponible</string>
+    <string name="game_soon">Bientôt</string>
+    <string name="game_choose">Choisir</string>
+
     <string name="settings_title">Réglages</string>
     <string name="settings_account">Compte</string>
     <string name="settings_account_sub">Pseudo et données</string>

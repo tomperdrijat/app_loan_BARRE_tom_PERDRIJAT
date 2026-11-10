@@ -1,5 +1,6 @@
 package com.example.app_loan_barre_tom_perdrijat.ui.home;
 
+import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,11 +30,18 @@ public class HomeFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         profileViewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
 
-        binding.btnCreate.setOnClickListener(v -> openProfileIfMissing());
+        binding.btnCreate.setOnClickListener(v -> createTable());
         binding.btnJoin.setOnClickListener(v -> openProfileIfMissing());
         binding.btnSettings.setOnClickListener(v -> {
             NavHostFragment.findNavController(this).navigate(R.id.action_home_to_settings);
         });
+    }
+
+    // on revient du choix du jeu : l'orientation est de nouveau libre
+    @Override
+    public void onResume() {
+        super.onResume();
+        requireActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
     }
 
     @Override
@@ -42,7 +50,16 @@ public class HomeFragment extends Fragment {
         binding = null;
     }
 
-    // premier lancement : le profil d'abord. Le choix du jeu et le scanner viendront après.
+    // sans profil on passe d'abord par le profil
+    private void createTable() {
+        if (profileViewModel.hasProfile()) {
+            NavHostFragment.findNavController(this).navigate(R.id.action_home_to_game_choice);
+        } else {
+            NavHostFragment.findNavController(this).navigate(R.id.action_home_to_profile);
+        }
+    }
+
+    // premier lancement : le profil d'abord. Le scanner viendra après.
     private void openProfileIfMissing() {
         if (!profileViewModel.hasProfile()) {
             NavHostFragment.findNavController(this).navigate(R.id.action_home_to_profile);
