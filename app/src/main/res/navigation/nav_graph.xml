@@ -17,12 +17,40 @@
         <action
             android:id="@+id/action_home_to_game_choice"
             app:destination="@id/gameChoiceFragment" />
+        <action
+            android:id="@+id/action_home_to_scanner"
+            app:destination="@id/scannerFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/gameChoiceFragment"
         android:name="com.example.app_loan_barre_tom_perdrijat.ui.gamechoice.GameChoiceFragment"
-        android:label="GameChoiceFragment" />
+        android:label="GameChoiceFragment">
+        <action
+            android:id="@+id/action_game_choice_to_lobby_master"
+            app:destination="@id/lobbyMasterFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/lobbyMasterFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.lobby.LobbyMasterFragment"
+        android:label="LobbyMasterFragment" />
+
+    <fragment
+        android:id="@+id/scannerFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.scanner.ScannerFragment"
+        android:label="ScannerFragment">
+        <action
+            android:id="@+id/action_scanner_to_lobby_client"
+            app:destination="@id/lobbyClientFragment"
+            app:popUpTo="@id/scannerFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/lobbyClientFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.lobby.LobbyClientFragment"
+        android:label="LobbyClientFragment" />
 
     <fragment
         android:id="@+id/settingsFragment"

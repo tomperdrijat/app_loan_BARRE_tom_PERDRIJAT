@@ -31,7 +31,7 @@ public class HomeFragment extends Fragment {
         profileViewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
 
         binding.btnCreate.setOnClickListener(v -> createTable());
-        binding.btnJoin.setOnClickListener(v -> openProfileIfMissing());
+        binding.btnJoin.setOnClickListener(v -> joinTable());
         binding.btnSettings.setOnClickListener(v -> {
             NavHostFragment.findNavController(this).navigate(R.id.action_home_to_settings);
         });
@@ -59,9 +59,10 @@ public class HomeFragment extends Fragment {
         }
     }
 
-    // premier lancement : le profil d'abord. Le scanner viendra après.
-    private void openProfileIfMissing() {
-        if (!profileViewModel.hasProfile()) {
+    private void joinTable() {
+        if (profileViewModel.hasProfile()) {
+            NavHostFragment.findNavController(this).navigate(R.id.action_home_to_scanner);
+        } else {
             NavHostFragment.findNavController(this).navigate(R.id.action_home_to_profile);
         }
     }

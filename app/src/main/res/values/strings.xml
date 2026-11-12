@@ -20,6 +20,34 @@
     <string name="game_soon">Bientôt</string>
     <string name="game_choose">Choisir</string>
 
+    <string name="lobby_subtitle">En attente des joueurs</string>
+    <string name="lobby_scan">Scanne pour rejoindre</string>
+    <string name="lobby_qr_desc">QR Code de la table</string>
+    <string name="lobby_count">%1$d / %2$d joueurs</string>
+    <string name="lobby_min">Il faut au moins 3 joueurs pour lancer la manche.</string>
+    <string name="lobby_start">Lancer la manche</string>
+    <string name="lobby_quit">Quitter</string>
+    <string name="lobby_no_network">Pas de réseau : connecte la tablette à un Wi-Fi ou active le point d\'accès.</string>
+    <string name="lobby_server_error">Impossible de démarrer la table.</string>
+    <string name="quit_title">Fermer la table ?</string>
+    <string name="quit_message">La table sera fermée pour tous les joueurs.</string>
+
+    <string name="scanner_title">Rejoindre une table</string>
+    <string name="scanner_hint">Place le QR Code du Master dans le cadre</string>
+    <string name="scanner_invalid">QR Code non reconnu</string>
+    <string name="scanner_denied">La caméra est nécessaire pour scanner le QR Code.</string>
+    <string name="scanner_allow">Autoriser</string>
+    <string name="connect_failed">Impossible de rejoindre la table</string>
+    <string name="table_full">La table est pleine</string>
+    <string name="table_closed">La table a été fermée</string>
+
+    <string name="client_connected">Connecté</string>
+    <string name="client_table">Table de %s</string>
+    <string name="client_players">Joueurs à la table</string>
+    <string name="client_waiting">En attente du lancement</string>
+    <string name="client_leave">Quitter la table</string>
+    <string name="player_me">Toi</string>
+
     <string name="settings_title">Réglages</string>
     <string name="settings_account">Compte</string>
     <string name="settings_account_sub">Pseudo et données</string>
