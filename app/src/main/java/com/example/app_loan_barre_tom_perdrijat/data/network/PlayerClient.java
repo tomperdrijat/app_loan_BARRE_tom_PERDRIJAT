@@ -27,16 +27,19 @@ public class PlayerClient extends WebSocketClient {
     private MutableLiveData<Integer> status;
     private MutableLiveData<List<String>> players;
     private MutableLiveData<String> host;
+    private MutableLiveData<GamePacket> game;
     private boolean opened = false;
     private boolean finished = false;
 
     public PlayerClient(URI uri, String pseudo, MutableLiveData<Integer> status,
-                        MutableLiveData<List<String>> players, MutableLiveData<String> host) {
+                        MutableLiveData<List<String>> players, MutableLiveData<String> host,
+                        MutableLiveData<GamePacket> game) {
         super(uri, new Draft_6455(), null, CONNECT_TIMEOUT);
         this.pseudo = pseudo;
         this.status = status;
         this.players = players;
         this.host = host;
+        this.game = game;
     }
 
     @Override
@@ -59,6 +62,8 @@ public class PlayerClient extends WebSocketClient {
             players.postValue(packet.getPlayers());
         } else if (packet.getType() == EventType.TABLE_FULL) {
             finish(FULL);
+        } else if (packet.getType() == EventType.GAME_START || packet.getType() == EventType.STATE) {
+            game.postValue(packet);
         }
     }
 
@@ -74,6 +79,15 @@ public class PlayerClient extends WebSocketClient {
         } else {
             finish(FAILED);
         }
+    }
+
+    public void sendPlayCard(int cardIndex) {
+        if (!isOpen()) {
+            return;
+        }
+        GamePacket packet = new GamePacket(EventType.PLAY_CARD);
+        packet.setCardIndex(cardIndex);
+        send(gson.toJson(packet));
     }
 
     // le joueur part de lui-même : on n'envoie plus rien à l'écran
