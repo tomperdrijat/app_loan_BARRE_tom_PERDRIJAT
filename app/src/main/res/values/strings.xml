@@ -57,7 +57,7 @@
     <string name="settings_language_sub">Français, English</string>
     <string name="settings_theme">Thème sombre</string>
     <string name="settings_theme_sub">Fond sombre ou clair</string>
-    <string name="settings_version">Le 98, version 1.0</string>
+    <string name="settings_version">Le 98, version 2.0.0</string>
 
     <string name="account_title">Mon compte</string>
     <string name="account_local">Compte local, aucune inscription</string>
