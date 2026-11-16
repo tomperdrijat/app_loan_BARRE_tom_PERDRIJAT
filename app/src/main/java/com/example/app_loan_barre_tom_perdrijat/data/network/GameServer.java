@@ -23,7 +23,7 @@ import java.util.Map;
 public class GameServer extends WebSocketServer {
 
     public static final int PORT = 8080;
-    public static final int MIN_PLAYERS = 3;
+    public static final int MIN_PLAYERS = 1;
     public static final int MAX_PLAYERS = 8;
 
     private static final int STOP_TIMEOUT = 1000;
@@ -33,13 +33,17 @@ public class GameServer extends WebSocketServer {
     private Map<WebSocket, String> players = new LinkedHashMap<>();
     private MutableLiveData<List<String>> playersLive;
     private MutableLiveData<Boolean> failed;
+    private MutableLiveData<GamePacket> requests;
+    private List<WebSocket> seats = new ArrayList<>();
+    private boolean started = false;
 
     public GameServer(String host, MutableLiveData<List<String>> playersLive,
-                      MutableLiveData<Boolean> failed) {
+                      MutableLiveData<Boolean> failed, MutableLiveData<GamePacket> requests) {
         super(new InetSocketAddress(PORT));
         this.host = host;
         this.playersLive = playersLive;
         this.failed = failed;
+        this.requests = requests;
         setReuseAddr(true);
     }
 
@@ -61,6 +65,8 @@ public class GameServer extends WebSocketServer {
         }
         if (packet.getType() == EventType.JOIN) {
             addPlayer(conn, packet.getPseudo());
+        } else if (packet.getType() == EventType.PLAY_CARD) {
+            askPlay(conn, packet);
         }
     }
 
@@ -134,7 +140,7 @@ public class GameServer extends WebSocketServer {
         if (pseudo == null || pseudo.isEmpty() || players.containsKey(conn)) {
             return;
         }
-        if (players.size() >= MAX_PLAYERS) {
+        if (started || players.size() >= MAX_PLAYERS) {
             conn.send(gson.toJson(new GamePacket(EventType.TABLE_FULL)));
             conn.close();
             return;
@@ -144,9 +150,37 @@ public class GameServer extends WebSocketServer {
     }
 
     private synchronized void removePlayer(WebSocket conn) {
-        if (players.remove(conn) != null) {
+        if (players.remove(conn) != null && !started) {
             sendPlayerList();
         }
+    }
+
+    // la manche commence : les joueurs gardent leur place (indice dans la liste)
+    public synchronized List<String> lockPlayers() {
+        started = true;
+        seats = new ArrayList<>(players.keySet());
+        return new ArrayList<>(players.values());
+    }
+
+    public synchronized void sendTo(int seat, GamePacket packet) {
+        WebSocket conn = seats.get(seat);
+        if (conn.isOpen()) {
+            conn.send(gson.toJson(packet));
+        }
+    }
+
+    public void sendToAll(GamePacket packet) {
+        broadcast(gson.toJson(packet));
+    }
+
+    // la place est donnée par le serveur : un joueur ne peut pas jouer pour un autre
+    private synchronized void askPlay(WebSocket conn, GamePacket packet) {
+        int seat = seats.indexOf(conn);
+        if (seat < 0) {
+            return;
+        }
+        packet.setPlayerIndex(seat);
+        requests.postValue(packet);
     }
 
     private void sendPlayerList() {

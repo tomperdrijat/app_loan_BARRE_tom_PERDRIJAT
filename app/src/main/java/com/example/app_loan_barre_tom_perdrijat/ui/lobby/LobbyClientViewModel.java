@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.example.app_loan_barre_tom_perdrijat.data.network.GamePacket;
 import com.example.app_loan_barre_tom_perdrijat.data.network.PlayerClient;
 
 import java.net.URI;
@@ -17,6 +18,7 @@ public class LobbyClientViewModel extends ViewModel {
     private MutableLiveData<Integer> status = new MutableLiveData<>(PlayerClient.IDLE);
     private MutableLiveData<List<String>> players = new MutableLiveData<>(new ArrayList<String>());
     private MutableLiveData<String> host = new MutableLiveData<>("");
+    private MutableLiveData<GamePacket> game = new MutableLiveData<>();
 
     public LiveData<Integer> getStatus() {
         return status;
@@ -30,10 +32,21 @@ public class LobbyClientViewModel extends ViewModel {
         return host;
     }
 
+    // dernier message de la partie reçu du Master (GAME_START ou STATE)
+    public LiveData<GamePacket> getGame() {
+        return game;
+    }
+
+    public void playCard(int cardIndex) {
+        if (client != null) {
+            client.sendPlayCard(cardIndex);
+        }
+    }
+
     public void connect(String url, String pseudo) {
         leave();
         try {
-            client = new PlayerClient(new URI(url), pseudo, status, players, host);
+            client = new PlayerClient(new URI(url), pseudo, status, players, host, game);
             client.connect();
         } catch (URISyntaxException e) {
             status.setValue(PlayerClient.FAILED);
@@ -49,6 +62,7 @@ public class LobbyClientViewModel extends ViewModel {
         status.setValue(PlayerClient.IDLE);
         players.setValue(new ArrayList<String>());
         host.setValue("");
+        game.setValue(null);
     }
 
     @Override

@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.app_loan_barre_tom_perdrijat.data.network.GameServer;
+import com.example.app_loan_barre_tom_perdrijat.data.network.GamePacket;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +16,7 @@ public class LobbyMasterViewModel extends ViewModel {
     private String ip;
     private MutableLiveData<List<String>> players = new MutableLiveData<>(new ArrayList<String>());
     private MutableLiveData<Boolean> failed = new MutableLiveData<>(false);
+    private MutableLiveData<GamePacket> requests = new MutableLiveData<>();
 
     public LiveData<List<String>> getPlayers() {
         return players;
@@ -22,6 +24,15 @@ public class LobbyMasterViewModel extends ViewModel {
 
     public LiveData<Boolean> getFailed() {
         return failed;
+    }
+
+    // demandes des joueurs pendant la partie (PLAY_CARD...)
+    public LiveData<GamePacket> getRequests() {
+        return requests;
+    }
+
+    public GameServer getServer() {
+        return server;
     }
 
     public String getIp() {
@@ -37,11 +48,12 @@ public class LobbyMasterViewModel extends ViewModel {
         stopServer();
         players.setValue(new ArrayList<String>());
         failed.setValue(false);
+        requests = new MutableLiveData<>();
         ip = GameServer.findIp();
         if (ip == null) {
             return;
         }
-        server = new GameServer(host, players, failed);
+        server = new GameServer(host, players, failed, requests);
         server.start();
     }
 
