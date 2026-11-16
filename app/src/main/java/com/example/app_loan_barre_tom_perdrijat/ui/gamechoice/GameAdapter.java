@@ -2,6 +2,7 @@ package com.example.app_loan_barre_tom_perdrijat.ui.gamechoice;
 
 import android.content.Context;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.core.content.ContextCompat;
@@ -18,9 +19,11 @@ public class GameAdapter extends RecyclerView.Adapter<GameAdapter.GameHolder> {
     private static final float DISABLED_ALPHA = 0.4f;
 
     private List<Game> games;
+    private View.OnClickListener chooseListener;
 
-    public GameAdapter(List<Game> games) {
+    public GameAdapter(List<Game> games, View.OnClickListener chooseListener) {
         this.games = games;
+        this.chooseListener = chooseListener;
     }
 
     @Override
@@ -32,7 +35,7 @@ public class GameAdapter extends RecyclerView.Adapter<GameAdapter.GameHolder> {
 
     @Override
     public void onBindViewHolder(GameHolder holder, int position) {
-        holder.show(games.get(position));
+        holder.show(games.get(position), chooseListener);
     }
 
     @Override
@@ -49,17 +52,18 @@ public class GameAdapter extends RecyclerView.Adapter<GameAdapter.GameHolder> {
             this.binding = binding;
         }
 
-        void show(Game game) {
+        void show(Game game, View.OnClickListener chooseListener) {
             binding.tvName.setText(game.getNameRes());
             binding.tvDesc.setText(game.getDescRes());
             if (game.isAvailable()) {
                 showAvailable();
+                binding.btnChoose.setOnClickListener(chooseListener);
             } else {
                 showSoon();
+                binding.btnChoose.setOnClickListener(null);
             }
         }
 
-        // le bouton Choisir sera relié au lobby Master plus tard
         private void showAvailable() {
             Context context = binding.getRoot().getContext();
             int green = ContextCompat.getColor(context, R.color.green);

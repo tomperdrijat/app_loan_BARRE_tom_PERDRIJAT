@@ -19,6 +19,34 @@
     <string name="game_soon">Soon</string>
     <string name="game_choose">Choose</string>
 
+    <string name="lobby_subtitle">Waiting for players</string>
+    <string name="lobby_scan">Scan to join</string>
+    <string name="lobby_qr_desc">Table QR Code</string>
+    <string name="lobby_count">%1$d / %2$d players</string>
+    <string name="lobby_min">At least 3 players are needed to start the round.</string>
+    <string name="lobby_start">Start the round</string>
+    <string name="lobby_quit">Quit</string>
+    <string name="lobby_no_network">No network: connect the tablet to a Wi-Fi or turn on the hotspot.</string>
+    <string name="lobby_server_error">Unable to start the table.</string>
+    <string name="quit_title">Close the table?</string>
+    <string name="quit_message">The table will be closed for all players.</string>
+
+    <string name="scanner_title">Join a table</string>
+    <string name="scanner_hint">Put the Master\'s QR Code in the frame</string>
+    <string name="scanner_invalid">QR Code not recognized</string>
+    <string name="scanner_denied">The camera is needed to scan the QR Code.</string>
+    <string name="scanner_allow">Allow</string>
+    <string name="connect_failed">Unable to join the table</string>
+    <string name="table_full">The table is full</string>
+    <string name="table_closed">The table has been closed</string>
+
+    <string name="client_connected">Connected</string>
+    <string name="client_table">%s\'s table</string>
+    <string name="client_players">Players at the table</string>
+    <string name="client_waiting">Waiting for the start</string>
+    <string name="client_leave">Leave the table</string>
+    <string name="player_me">You</string>
+
     <string name="settings_title">Settings</string>
     <string name="settings_account">Account</string>
     <string name="settings_account_sub">Nickname and data</string>
@@ -28,7 +56,7 @@
     <string name="settings_language_sub">Français, English</string>
     <string name="settings_theme">Dark theme</string>
     <string name="settings_theme_sub">Dark or light background</string>
-    <string name="settings_version">The 98, version 1.0</string>
+    <string name="settings_version">The 98, version 2.0.0</string>
 
     <string name="account_title">My account</string>
     <string name="account_local">Local account, no sign-up</string>

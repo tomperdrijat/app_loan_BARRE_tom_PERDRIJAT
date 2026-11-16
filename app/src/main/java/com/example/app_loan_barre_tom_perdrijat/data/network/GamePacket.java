@@ -1,0 +1,141 @@
+package com.example.app_loan_barre_tom_perdrijat.data.network;
+
+import com.example.app_loan_barre_tom_perdrijat.engine.Card;
+
+import java.util.List;
+
+public class GamePacket {
+
+    private EventType type;
+    private String pseudo;
+    private String host;
+    private List<String> players;
+
+    // STATE : ce que le joueur a besoin de voir
+    private List<Card> hand;
+    private int score;
+    private int direction;
+    private String activePlayer;
+    private boolean myTurn;
+    private int sips;
+    private boolean everyoneDrinks;
+    private boolean roundOver;
+
+    // PLAY_CARD : cardIndex vient du joueur, playerIndex est mis par le serveur
+    private int cardIndex;
+    private int playerIndex;
+
+    public GamePacket(EventType type) {
+        this.type = type;
+    }
+
+    public EventType getType() {
+        return type;
+    }
+
+    public String getPseudo() {
+        return pseudo;
+    }
+
+    public void setPseudo(String pseudo) {
+        this.pseudo = pseudo;
+    }
+
+    public String getHost() {
+        return host;
+    }
+
+    public void setHost(String host) {
+        this.host = host;
+    }
+
+    public List<String> getPlayers() {
+        return players;
+    }
+
+    public void setPlayers(List<String> players) {
+        this.players = players;
+    }
+
+    public List<Card> getHand() {
+        return hand;
+    }
+
+    public void setHand(List<Card> hand) {
+        this.hand = hand;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+    // 1 = sens horaire, -1 = anti-horaire
+    public int getDirection() {
+        return direction;
+    }
+
+    public void setDirection(int direction) {
+        this.direction = direction;
+    }
+
+    // joueur dont c'est le tour (ou joueur qui a fini la manche)
+    public String getActivePlayer() {
+        return activePlayer;
+    }
+
+    public void setActivePlayer(String activePlayer) {
+        this.activePlayer = activePlayer;
+    }
+
+    public boolean isMyTurn() {
+        return myTurn;
+    }
+
+    public void setMyTurn(boolean myTurn) {
+        this.myTurn = myTurn;
+    }
+
+    public int getSips() {
+        return sips;
+    }
+
+    public void setSips(int sips) {
+        this.sips = sips;
+    }
+
+    public boolean isEveryoneDrinks() {
+        return everyoneDrinks;
+    }
+
+    public void setEveryoneDrinks(boolean everyoneDrinks) {
+        this.everyoneDrinks = everyoneDrinks;
+    }
+
+    public boolean isRoundOver() {
+        return roundOver;
+    }
+
+    public void setRoundOver(boolean roundOver) {
+        this.roundOver = roundOver;
+    }
+
+    public int getCardIndex() {
+        return cardIndex;
+    }
+
+    public void setCardIndex(int cardIndex) {
+        this.cardIndex = cardIndex;
+    }
+
+    public int getPlayerIndex() {
+        return playerIndex;
+    }
+
+    public void setPlayerIndex(int playerIndex) {
+        this.playerIndex = playerIndex;
+    }
+}
