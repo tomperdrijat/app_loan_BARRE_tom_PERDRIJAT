@@ -18,6 +18,7 @@ import com.example.app_loan_barre_tom_perdrijat.R;
 import com.example.app_loan_barre_tom_perdrijat.data.network.GameServer;
 import com.example.app_loan_barre_tom_perdrijat.databinding.FragmentLobbyMasterBinding;
 import com.example.app_loan_barre_tom_perdrijat.ui.profile.ProfileViewModel;
+import com.example.app_loan_barre_tom_perdrijat.ui.table.GameMasterViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
@@ -59,8 +60,7 @@ public class LobbyMasterFragment extends Fragment {
             }
         });
         binding.btnQuit.setOnClickListener(v -> askQuit());
-        // le lancement de la manche sera codé plus tard
-        binding.btnStart.setOnClickListener(v -> { });
+        binding.btnStart.setOnClickListener(v -> startGame());
 
         OnBackPressedCallback callback = new OnBackPressedCallback(true) {
             @Override
@@ -124,6 +124,15 @@ public class LobbyMasterFragment extends Fragment {
             return bitmap;
         } catch (WriterException e) {
             return null;
+        }
+    }
+
+    // le Master lance la manche avec les joueurs connectés
+    private void startGame() {
+        GameMasterViewModel gameViewModel = new ViewModelProvider(requireActivity()).get(GameMasterViewModel.class);
+        boolean started = gameViewModel.startGame(viewModel.getServer());
+        if (started) {
+            NavHostFragment.findNavController(this).navigate(R.id.action_lobby_master_to_launch);
         }
     }
 

@@ -13,6 +13,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.app_loan_barre_tom_perdrijat.R;
+import com.example.app_loan_barre_tom_perdrijat.data.network.EventType;
+import com.example.app_loan_barre_tom_perdrijat.data.network.GamePacket;
 import com.example.app_loan_barre_tom_perdrijat.data.network.GameServer;
 import com.example.app_loan_barre_tom_perdrijat.data.network.PlayerClient;
 import com.example.app_loan_barre_tom_perdrijat.databinding.FragmentLobbyClientBinding;
@@ -46,6 +48,7 @@ public class LobbyClientFragment extends Fragment {
             binding.tvTable.setText(getString(R.string.client_table, host));
         });
         viewModel.getStatus().observe(getViewLifecycleOwner(), status -> checkStatus(status));
+        viewModel.getGame().observe(getViewLifecycleOwner(), packet -> checkGame(packet));
         binding.btnLeave.setOnClickListener(v -> leaveTable());
 
         OnBackPressedCallback callback = new OnBackPressedCallback(true) {
@@ -83,6 +86,13 @@ public class LobbyClientFragment extends Fragment {
         } else if (status == PlayerClient.CLOSED || status == PlayerClient.FAILED) {
             Toast.makeText(requireContext(), R.string.table_closed, Toast.LENGTH_LONG).show();
             leaveTable();
+        }
+    }
+
+    // le Master lance la manche : on passe à la distribution des cartes
+    private void checkGame(GamePacket packet) {
+        if (packet != null && packet.getType() == EventType.GAME_START) {
+            NavHostFragment.findNavController(this).navigate(R.id.action_lobby_client_to_deal);
         }
     }
 
