@@ -11,7 +11,7 @@
 
     <string name="game_choice_title">Choisis un jeu</string>
     <string name="game_98_name">Le 98</string>
-    <string name="game_98_desc">Ne dépasse jamais 98. De 3 à 8 joueurs.</string>
+    <string name="game_98_desc">Ne dépasse jamais 98. De 1 à 8 joueurs.</string>
     <string name="game_fuck_name">Fuck</string>
     <string name="game_fuck_desc">Un autre jeu d\'ambiance.</string>
     <string name="game_purple_name">Purple</string>
@@ -24,7 +24,7 @@
     <string name="lobby_scan">Scanne pour rejoindre</string>
     <string name="lobby_qr_desc">QR Code de la table</string>
     <string name="lobby_count">%1$d / %2$d joueurs</string>
-    <string name="lobby_min">Il faut au moins 3 joueurs pour lancer la manche.</string>
+    <string name="lobby_min">Il faut au moins 1 joueur pour lancer la manche.</string>
     <string name="lobby_start">Lancer la manche</string>
     <string name="lobby_quit">Quitter</string>
     <string name="lobby_no_network">Pas de réseau : connecte la tablette à un Wi-Fi ou active le point d\'accès.</string>
@@ -85,4 +85,61 @@
     <string name="profile_local">Stocké uniquement sur ce téléphone</string>
     <string name="profile_error_pseudo">Entre un pseudo</string>
     <string name="profile_error_weight">Poids irréaliste (entre %1$d et %2$d kg)</string>
+
+    <string-array name="card_ranks">
+        <item>Joker</item>
+        <item>A</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>V</item>
+        <item>D</item>
+        <item>R</item>
+    </string-array>
+    <string-array name="card_suits" translatable="false">
+        <item>♥</item>
+        <item>♦</item>
+        <item>♠</item>
+        <item>♣</item>
+    </string-array>
+
+    <string name="launch_title">Lancement de la manche</string>
+    <string name="launch_info">Joueurs : %1$d</string>
+    <string name="start_title">Carte d\'amorce</string>
+    <string name="start_score">Score de départ : %1$d</string>
+    <string name="start_hint">La partie démarre à %1$d.</string>
+    <string name="start_hint_ten">10 : tout le monde boit. La partie démarre à 10.</string>
+    <string name="start_hint_king">Roi : tout le monde boit. La partie démarre à 80.</string>
+    <string name="alert_everyone">Tout le monde boit !</string>
+    <string name="alert_reason">Carte d\'amorce : %1$s</string>
+    <string name="alert_continue">C\'est bu, on joue</string>
+    <string name="alert_ok">OK</string>
+
+    <string name="table_direction_cw">Sens horaire</string>
+    <string name="table_direction_ccw">Sens anti-horaire</string>
+    <string name="table_deck">Pioche : %1$d</string>
+    <string name="table_last">Dernière carte</string>
+    <string name="table_last_by">posée par %1$s</string>
+    <string name="table_last_start">carte d\'amorce</string>
+    <string name="table_sips">Gorgées : %1$d</string>
+    <string name="table_round_over">Manche terminée : %1$s a atteint %2$d</string>
+    <string name="table_distribution">%1$s doit distribuer %2$d gorgées</string>
+
+    <string name="deal_title">Distribution des cartes</string>
+    <string name="deal_message">Tes cartes arrivent…</string>
+    <string name="hand_your_turn">Ton tour</string>
+    <string name="hand_turn_of">Au tour de %1$s</string>
+    <string name="hand_score">Score</string>
+    <string name="hand_play">Poser la carte</string>
+    <string name="hand_sips">Gorgées bues : %1$d</string>
+    <string name="hand_round_over">Manche terminée : %1$s a atteint %2$d</string>
+    <string name="hand_soon">Le Valet et le Joker arrivent bientôt.</string>
+    <string name="hand_leave_title">Quitter la partie ?</string>
+    <string name="hand_leave_message">Tu ne pourras pas revenir dans cette partie.</string>
 </resources>

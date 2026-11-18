@@ -1,0 +1,198 @@
+package com.example.app_loan_barre_tom_perdrijat.ui.hand;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
+
+import com.example.app_loan_barre_tom_perdrijat.R;
+import com.example.app_loan_barre_tom_perdrijat.data.network.EventType;
+import com.example.app_loan_barre_tom_perdrijat.data.network.GamePacket;
+import com.example.app_loan_barre_tom_perdrijat.data.network.PlayerClient;
+import com.example.app_loan_barre_tom_perdrijat.databinding.FragmentHandBinding;
+import com.example.app_loan_barre_tom_perdrijat.engine.Card;
+import com.example.app_loan_barre_tom_perdrijat.ui.CardText;
+import com.example.app_loan_barre_tom_perdrijat.ui.lobby.LobbyClientViewModel;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import java.util.List;
+
+// écrans 3.2 et 3.3 : ma main, active quand c'est mon tour
+public class HandFragment extends Fragment {
+
+    private static final float DISABLED_ALPHA = 0.4f;
+    private static final int RAISE_DP = 16;
+
+    private FragmentHandBinding binding;
+    private LobbyClientViewModel viewModel;
+    private MaterialCardView[] cardViews;
+    private TextView[] cardTexts;
+    private List<Card> hand;
+    private boolean myTurn = false;
+    private int selected = -1;
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentHandBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        viewModel = new ViewModelProvider(requireActivity()).get(LobbyClientViewModel.class);
+
+        cardViews = new MaterialCardView[] {
+                binding.cvHand1, binding.cvHand2, binding.cvHand3, binding.cvHand4 };
+        cardTexts = new TextView[] {
+                binding.tvCard1, binding.tvCard2, binding.tvCard3, binding.tvCard4 };
+        for (int i = 0; i < cardViews.length; i++) {
+            int index = i;
+            cardViews[i].setOnClickListener(v -> selectCard(index));
+        }
+
+        viewModel.getGame().observe(getViewLifecycleOwner(), packet -> showState(packet));
+        viewModel.getStatus().observe(getViewLifecycleOwner(), status -> checkStatus(status));
+        binding.btnPlay.setOnClickListener(v -> playSelected());
+        binding.btnOk.setOnClickListener(v -> binding.llAlert.setVisibility(View.GONE));
+
+        OnBackPressedCallback callback = new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                askLeave();
+            }
+        };
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), callback);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+
+    // chaque message du Master remplace tout l'affichage
+    private void showState(GamePacket packet) {
+        if (packet == null || packet.getType() != EventType.STATE) {
+            return;
+        }
+        hand = packet.getHand();
+        myTurn = packet.isMyTurn();
+        selected = -1;
+        showHeader(packet);
+        showCards();
+        binding.tvSips.setText(getString(R.string.hand_sips, packet.getSips()));
+        if (packet.isEveryoneDrinks()) {
+            binding.llAlert.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void showHeader(GamePacket packet) {
+        binding.tvScore.setText(String.valueOf(packet.getScore()));
+        if (packet.getDirection() == 1) {
+            binding.tvDirection.setText(R.string.table_direction_cw);
+        } else {
+            binding.tvDirection.setText(R.string.table_direction_ccw);
+        }
+        int color = ContextCompat.getColor(requireContext(), R.color.text_secondary);
+        if (packet.isRoundOver()) {
+            binding.tvTurn.setText(getString(R.string.hand_round_over, packet.getActivePlayer(), packet.getScore()));
+            color = ContextCompat.getColor(requireContext(), R.color.red);
+        } else if (myTurn) {
+            binding.tvTurn.setText(R.string.hand_your_turn);
+            color = ContextCompat.getColor(requireContext(), R.color.green);
+        } else {
+            binding.tvTurn.setText(getString(R.string.hand_turn_of, packet.getActivePlayer()));
+        }
+        binding.tvTurn.setTextColor(color);
+    }
+
+    // une carte en main est affichée, les places vides restent invisibles
+    private void showCards() {
+        for (int i = 0; i < cardViews.length; i++) {
+            if (i < hand.size()) {
+                Card card = hand.get(i);
+                cardViews[i].setVisibility(View.VISIBLE);
+                cardTexts[i].setText(CardText.format(requireContext(), card));
+                cardTexts[i].setTextColor(CardText.getColor(requireContext(), card));
+            } else {
+                cardViews[i].setVisibility(View.INVISIBLE);
+            }
+        }
+        refreshSelection();
+    }
+
+    // carte choisie : surélevée avec un contour vert, cartes grisées hors de mon tour
+    private void refreshSelection() {
+        float raise = RAISE_DP * getResources().getDisplayMetrics().density;
+        int green = ContextCompat.getColor(requireContext(), R.color.green);
+        int ivory = ContextCompat.getColor(requireContext(), R.color.ivory);
+        for (int i = 0; i < cardViews.length; i++) {
+            if (i == selected) {
+                cardViews[i].setTranslationY(-raise);
+                cardViews[i].setStrokeColor(green);
+            } else {
+                cardViews[i].setTranslationY(0);
+                cardViews[i].setStrokeColor(ivory);
+            }
+            if (myTurn) {
+                cardViews[i].setAlpha(1f);
+            } else {
+                cardViews[i].setAlpha(DISABLED_ALPHA);
+            }
+        }
+        binding.btnPlay.setEnabled(myTurn && selected >= 0);
+    }
+
+    private void selectCard(int index) {
+        if (!myTurn || index >= hand.size()) {
+            return;
+        }
+        selected = index;
+        refreshSelection();
+    }
+
+    // le Valet et le Joker demandent un choix (écrans 4.1 et 4.2), pas encore faits
+    private void playSelected() {
+        Card card = hand.get(selected);
+        if (card.getRank() == Card.JACK || card.isJoker()) {
+            Toast.makeText(requireContext(), R.string.hand_soon, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        viewModel.playCard(selected);
+        myTurn = false;
+        selected = -1;
+        refreshSelection();
+    }
+
+    // le Master a fermé la table
+    private void checkStatus(int status) {
+        if (status == PlayerClient.CLOSED || status == PlayerClient.FAILED) {
+            Toast.makeText(requireContext(), R.string.table_closed, Toast.LENGTH_LONG).show();
+            leaveTable();
+        }
+    }
+
+    private void askLeave() {
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext());
+        builder.setTitle(R.string.hand_leave_title);
+        builder.setMessage(R.string.hand_leave_message);
+        builder.setPositiveButton(R.string.client_leave, (dialog, which) -> leaveTable());
+        builder.setNegativeButton(R.string.cancel, null);
+        builder.show();
+    }
+
+    private void leaveTable() {
+        viewModel.leave();
+        NavHostFragment.findNavController(this).popBackStack(R.id.homeFragment, false);
+    }
+}
