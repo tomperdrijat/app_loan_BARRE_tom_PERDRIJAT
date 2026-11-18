@@ -111,7 +111,7 @@
     <string name="start_hint_king">King: everybody drinks. The game starts at 80.</string>
     <string name="alert_everyone">Everybody drinks!</string>
     <string name="alert_reason">Starting card: %1$s</string>
-    <string name="alert_continue">Done, let's play</string>
+    <string name="alert_continue">Done, let\'s play</string>
     <string name="alert_ok">OK</string>
 
     <string name="table_direction_cw">Clockwise</string>
@@ -127,7 +127,7 @@
     <string name="deal_title">Dealing the cards</string>
     <string name="deal_message">Your cards are coming…</string>
     <string name="hand_your_turn">Your turn</string>
-    <string name="hand_turn_of">%1$s's turn</string>
+    <string name="hand_turn_of">%1$s\'s turn</string>
     <string name="hand_score">Score</string>
     <string name="hand_play">Play the card</string>
     <string name="hand_sips">Sips drunk: %1$d</string>

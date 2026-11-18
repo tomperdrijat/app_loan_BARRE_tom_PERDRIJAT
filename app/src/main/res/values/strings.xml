@@ -111,14 +111,14 @@
 
     <string name="launch_title">Lancement de la manche</string>
     <string name="launch_info">Joueurs : %1$d</string>
-    <string name="start_title">Carte d'amorce</string>
+    <string name="start_title">Carte d\'amorce</string>
     <string name="start_score">Score de départ : %1$d</string>
     <string name="start_hint">La partie démarre à %1$d.</string>
     <string name="start_hint_ten">10 : tout le monde boit. La partie démarre à 10.</string>
     <string name="start_hint_king">Roi : tout le monde boit. La partie démarre à 80.</string>
     <string name="alert_everyone">Tout le monde boit !</string>
-    <string name="alert_reason">Carte d'amorce : %1$s</string>
-    <string name="alert_continue">C'est bu, on joue</string>
+    <string name="alert_reason">Carte d\'amorce : %1$s</string>
+    <string name="alert_continue">C\'est bu, on joue</string>
     <string name="alert_ok">OK</string>
 
     <string name="table_direction_cw">Sens horaire</string>
@@ -126,7 +126,7 @@
     <string name="table_deck">Pioche : %1$d</string>
     <string name="table_last">Dernière carte</string>
     <string name="table_last_by">posée par %1$s</string>
-    <string name="table_last_start">carte d'amorce</string>
+    <string name="table_last_start">carte d\'amorce</string>
     <string name="table_sips">Gorgées : %1$d</string>
     <string name="table_round_over">Manche terminée : %1$s a atteint %2$d</string>
     <string name="table_distribution">%1$s doit distribuer %2$d gorgées</string>
