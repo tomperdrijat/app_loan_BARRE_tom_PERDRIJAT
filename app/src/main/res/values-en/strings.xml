@@ -10,7 +10,7 @@
 
     <string name="game_choice_title">Choose a game</string>
     <string name="game_98_name">The 98</string>
-    <string name="game_98_desc">Never go over 98. From 3 to 8 players.</string>
+    <string name="game_98_desc">Never go over 98. From 1 to 8 players.</string>
     <string name="game_fuck_name">Fuck</string>
     <string name="game_fuck_desc">Another party game.</string>
     <string name="game_purple_name">Purple</string>
@@ -23,7 +23,7 @@
     <string name="lobby_scan">Scan to join</string>
     <string name="lobby_qr_desc">Table QR Code</string>
     <string name="lobby_count">%1$d / %2$d players</string>
-    <string name="lobby_min">At least 3 players are needed to start the round.</string>
+    <string name="lobby_min">At least 1 player is needed to start the round.</string>
     <string name="lobby_start">Start the round</string>
     <string name="lobby_quit">Quit</string>
     <string name="lobby_no_network">No network: connect the tablet to a Wi-Fi or turn on the hotspot.</string>
@@ -84,4 +84,55 @@
     <string name="profile_local">Stored only on this phone</string>
     <string name="profile_error_pseudo">Enter a nickname</string>
     <string name="profile_error_weight">Unrealistic weight (between %1$d and %2$d kg)</string>
+
+    <string-array name="card_ranks">
+        <item>Joker</item>
+        <item>A</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>J</item>
+        <item>Q</item>
+        <item>K</item>
+    </string-array>
+
+    <string name="launch_title">Starting the round</string>
+    <string name="launch_info">Players: %1$d</string>
+    <string name="start_title">Starting card</string>
+    <string name="start_score">Starting score: %1$d</string>
+    <string name="start_hint">The game starts at %1$d.</string>
+    <string name="start_hint_ten">10: everybody drinks. The game starts at 10.</string>
+    <string name="start_hint_king">King: everybody drinks. The game starts at 80.</string>
+    <string name="alert_everyone">Everybody drinks!</string>
+    <string name="alert_reason">Starting card: %1$s</string>
+    <string name="alert_continue">Done, let's play</string>
+    <string name="alert_ok">OK</string>
+
+    <string name="table_direction_cw">Clockwise</string>
+    <string name="table_direction_ccw">Counter-clockwise</string>
+    <string name="table_deck">Deck: %1$d</string>
+    <string name="table_last">Last card</string>
+    <string name="table_last_by">played by %1$s</string>
+    <string name="table_last_start">starting card</string>
+    <string name="table_sips">Sips: %1$d</string>
+    <string name="table_round_over">Round over: %1$s reached %2$d</string>
+    <string name="table_distribution">%1$s must give %2$d sips</string>
+
+    <string name="deal_title">Dealing the cards</string>
+    <string name="deal_message">Your cards are coming…</string>
+    <string name="hand_your_turn">Your turn</string>
+    <string name="hand_turn_of">%1$s's turn</string>
+    <string name="hand_score">Score</string>
+    <string name="hand_play">Play the card</string>
+    <string name="hand_sips">Sips drunk: %1$d</string>
+    <string name="hand_round_over">Round over: %1$s reached %2$d</string>
+    <string name="hand_soon">The Jack and the Joker are coming soon.</string>
+    <string name="hand_leave_title">Leave the game?</string>
+    <string name="hand_leave_message">You will not be able to come back to this game.</string>
 </resources>
