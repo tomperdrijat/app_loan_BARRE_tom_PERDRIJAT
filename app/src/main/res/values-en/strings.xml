@@ -143,4 +143,8 @@
     <string name="joker_hint">Score from 0 to 98</string>
     <string name="joker_validate">Confirm</string>
     <string name="joker_error">Enter a score from 0 to %1$d</string>
+    <string name="joker_kamikaze">Kamikaze 98</string>
+    <string name="kamikaze_title">Kamikaze</string>
+    <string name="kamikaze_message">The score goes to %1$d and the round ends. Confirm?</string>
+    <string name="kamikaze_confirm">Confirm</string>
 </resources>

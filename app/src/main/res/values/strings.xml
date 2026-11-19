@@ -150,4 +150,8 @@
     <string name="joker_hint">Score de 0 à 98</string>
     <string name="joker_validate">Valider</string>
     <string name="joker_error">Entre un score de 0 à %1$d</string>
+    <string name="joker_kamikaze">Kamikaze 98</string>
+    <string name="kamikaze_title">Kamikaze</string>
+    <string name="kamikaze_message">Le score passe à %1$d et la manche se termine. Confirmer ?</string>
+    <string name="kamikaze_confirm">Confirmer</string>
 </resources>

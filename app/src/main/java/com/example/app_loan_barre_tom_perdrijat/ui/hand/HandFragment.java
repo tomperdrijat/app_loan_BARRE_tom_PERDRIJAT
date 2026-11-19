@@ -207,6 +207,7 @@ public class HandFragment extends Fragment {
         builder.setTitle(R.string.joker_title);
         builder.setView(content);
         builder.setPositiveButton(R.string.joker_validate, null);
+        builder.setNegativeButton(R.string.joker_kamikaze, (dialog, which) -> askKamikaze());
         builder.setNeutralButton(R.string.cancel, null);
         AlertDialog dialog = builder.show();
         // Valider reste ouvert tant que le score n'est pas valide
@@ -226,6 +227,16 @@ public class HandFragment extends Fragment {
         }
         dialog.dismiss();
         sendCard(chosen);
+    }
+
+    // écran 4.3
+    private void askKamikaze() {
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext());
+        builder.setTitle(R.string.kamikaze_title);
+        builder.setMessage(getString(R.string.kamikaze_message, GameEngine.MAX_SCORE));
+        builder.setPositiveButton(R.string.kamikaze_confirm, (dialog, which) -> sendCard(GameEngine.MAX_SCORE));
+        builder.setNegativeButton(R.string.cancel, null);
+        builder.show();
     }
 
     // le Master a fermé la table
