@@ -21,6 +21,14 @@ public class GamePacket {
     private boolean everyoneDrinks;
     private boolean roundOver;
 
+    // STATE : pour la distribution des gorgées (players = noms dans l'ordre de la table)
+    private int seat;
+    private int pendingSips;
+    private boolean distributing;
+
+    // GIVE_SIPS : gorgées données à chaque joueur, dans l'ordre de la table
+    private List<Integer> amounts;
+
     // PLAY_CARD : cardIndex vient du joueur, playerIndex est mis par le serveur
     private int cardIndex;
     private int choice;
@@ -139,6 +147,40 @@ public class GamePacket {
 
     public void setChoice(int choice) {
         this.choice = choice;
+    }
+
+    // place du joueur à la table
+    public int getSeat() {
+        return seat;
+    }
+
+    public void setSeat(int seat) {
+        this.seat = seat;
+    }
+
+    public int getPendingSips() {
+        return pendingSips;
+    }
+
+    public void setPendingSips(int pendingSips) {
+        this.pendingSips = pendingSips;
+    }
+
+    // vrai pour le joueur qui doit distribuer ses gorgées
+    public boolean isDistributing() {
+        return distributing;
+    }
+
+    public void setDistributing(boolean distributing) {
+        this.distributing = distributing;
+    }
+
+    public List<Integer> getAmounts() {
+        return amounts;
+    }
+
+    public void setAmounts(List<Integer> amounts) {
+        this.amounts = amounts;
     }
 
     public int getPlayerIndex() {

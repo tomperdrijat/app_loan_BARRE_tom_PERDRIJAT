@@ -43,6 +43,12 @@ public class LobbyClientViewModel extends ViewModel {
         }
     }
 
+    public void giveSips(List<Integer> amounts) {
+        if (client != null) {
+            client.sendGiveSips(amounts);
+        }
+    }
+
     public void connect(String url, String pseudo) {
         leave();
         try {

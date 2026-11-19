@@ -68,10 +68,14 @@ public class GameMasterViewModel extends ViewModel {
 
     // un joueur demande à poser une carte
     public void onRequest(GamePacket packet) {
-        if (packet == null || packet.getType() != EventType.PLAY_CARD) {
+        if (packet == null || packet.getPlayerIndex() != engine.getCurrentPlayer()) {
             return;
         }
-        if (packet.getPlayerIndex() != engine.getCurrentPlayer()) {
+        if (packet.getType() == EventType.GIVE_SIPS) {
+            giveSips(packet.getAmounts());
+            return;
+        }
+        if (packet.getType() != EventType.PLAY_CARD) {
             return;
         }
         String name = engine.getPlayers().get(engine.getCurrentPlayer()).getName();
@@ -82,6 +86,49 @@ public class GameMasterViewModel extends ViewModel {
         lastPlayer = name;
         sendStates();
         table.setValue(engine);
+    }
+
+    // le joueur actif répartit ses gorgées : le total doit être exact
+    private void giveSips(List<Integer> amounts) {
+        if (!isDistributionValid(amounts)) {
+            return;
+        }
+        for (int i = 0; i < amounts.size(); i++) {
+            if (amounts.get(i) > 0) {
+                engine.giveSips(i, amounts.get(i));
+            }
+        }
+        sendStates();
+        table.setValue(engine);
+    }
+
+    private boolean isDistributionValid(List<Integer> amounts) {
+        if (engine.getState() != GameState.AWAITING_DISTRIBUTION) {
+            return false;
+        }
+        if (amounts == null || amounts.size() != engine.getPlayers().size()) {
+            return false;
+        }
+        int total = 0;
+        for (int i = 0; i < amounts.size(); i++) {
+            Integer amount = amounts.get(i);
+            if (amount == null || amount < 0) {
+                return false;
+            }
+            if (amount > 0 && i == engine.getCurrentPlayer()) {
+                return false;
+            }
+            total = total + amount;
+        }
+        return total == engine.getPendingSips();
+    }
+
+    private List<String> getNames() {
+        List<String> names = new ArrayList<>();
+        for (int i = 0; i < engine.getPlayers().size(); i++) {
+            names.add(engine.getPlayers().get(i).getName());
+        }
+        return names;
     }
 
     private void sendStates() {
@@ -105,6 +152,10 @@ public class GameMasterViewModel extends ViewModel {
         packet.setSips(player.getSips());
         packet.setEveryoneDrinks(state == GameState.INITIAL_DRAW && engine.isEveryoneDrinks());
         packet.setRoundOver(state == GameState.ROUND_SUMMARY);
+        packet.setSeat(seat);
+        packet.setPlayers(getNames());
+        packet.setPendingSips(engine.getPendingSips());
+        packet.setDistributing(state == GameState.AWAITING_DISTRIBUTION && engine.getCurrentPlayer() == seat);
         return packet;
     }
 }
