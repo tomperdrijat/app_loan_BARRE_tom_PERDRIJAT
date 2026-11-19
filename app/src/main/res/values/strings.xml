@@ -142,4 +142,9 @@
     <string name="hand_soon">Le Valet et le Joker arrivent bientôt.</string>
     <string name="hand_leave_title">Quitter la partie ?</string>
     <string name="hand_leave_message">Tu ne pourras pas revenir dans cette partie.</string>
+
+    <string name="jack_title">Valet</string>
+    <string name="jack_message">Score actuel : %1$d. Tu veux ajouter ou retirer 10 ?</string>
+    <string name="jack_plus">+10</string>
+    <string name="jack_minus">-10</string>
 </resources>

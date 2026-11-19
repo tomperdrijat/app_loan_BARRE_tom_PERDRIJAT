@@ -135,4 +135,9 @@
     <string name="hand_soon">The Jack and the Joker are coming soon.</string>
     <string name="hand_leave_title">Leave the game?</string>
     <string name="hand_leave_message">You will not be able to come back to this game.</string>
+
+    <string name="jack_title">Jack</string>
+    <string name="jack_message">Current score: %1$d. Add or remove 10?</string>
+    <string name="jack_plus">+10</string>
+    <string name="jack_minus">-10</string>
 </resources>

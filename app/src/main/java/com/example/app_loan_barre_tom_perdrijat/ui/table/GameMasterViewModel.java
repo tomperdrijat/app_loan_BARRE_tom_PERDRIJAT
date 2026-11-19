@@ -75,7 +75,7 @@ public class GameMasterViewModel extends ViewModel {
             return;
         }
         String name = engine.getPlayers().get(engine.getCurrentPlayer()).getName();
-        PlayResult result = engine.playCard(packet.getCardIndex(), 0);
+        PlayResult result = engine.playCard(packet.getCardIndex(), packet.getChoice());
         if (result == null) {
             return;
         }

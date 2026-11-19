@@ -8,6 +8,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -19,6 +20,7 @@ import com.example.app_loan_barre_tom_perdrijat.data.network.GamePacket;
 import com.example.app_loan_barre_tom_perdrijat.data.network.PlayerClient;
 import com.example.app_loan_barre_tom_perdrijat.databinding.FragmentHandBinding;
 import com.example.app_loan_barre_tom_perdrijat.engine.Card;
+import com.example.app_loan_barre_tom_perdrijat.engine.GameEngine;
 import com.example.app_loan_barre_tom_perdrijat.ui.CardText;
 import com.example.app_loan_barre_tom_perdrijat.ui.lobby.LobbyClientViewModel;
 import com.google.android.material.card.MaterialCardView;
@@ -38,6 +40,7 @@ public class HandFragment extends Fragment {
     private TextView[] cardTexts;
     private List<Card> hand;
     private boolean myTurn = false;
+    private int score;
     private int selected = -1;
 
     @Override
@@ -87,6 +90,7 @@ public class HandFragment extends Fragment {
         }
         hand = packet.getHand();
         myTurn = packet.isMyTurn();
+        score = packet.getScore();
         selected = -1;
         showHeader(packet);
         showCards();
@@ -161,17 +165,37 @@ public class HandFragment extends Fragment {
         refreshSelection();
     }
 
-    // le Valet et le Joker demandent un choix (écrans 4.1 et 4.2), pas encore faits
+    // le Valet demande un choix avant d'être posé, le Joker n'est pas encore fait
     private void playSelected() {
         Card card = hand.get(selected);
-        if (card.getRank() == Card.JACK || card.isJoker()) {
+        if (card.getRank() == Card.JACK) {
+            askJack();
+        } else if (card.isJoker()) {
             Toast.makeText(requireContext(), R.string.hand_soon, Toast.LENGTH_SHORT).show();
-            return;
+        } else {
+            sendCard(0);
         }
-        viewModel.playCard(selected);
+    }
+
+    // choice : +10 ou -10 pour le Valet, 0 pour les autres cartes
+    private void sendCard(int choice) {
+        viewModel.playCard(selected, choice);
         myTurn = false;
         selected = -1;
         refreshSelection();
+    }
+
+    // écran 4.1
+    private void askJack() {
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext());
+        builder.setTitle(R.string.jack_title);
+        builder.setMessage(getString(R.string.jack_message, score));
+        builder.setPositiveButton(R.string.jack_plus, (dialog, which) -> sendCard(GameEngine.JACK_VALUE));
+        builder.setNegativeButton(R.string.jack_minus, (dialog, which) -> sendCard(-GameEngine.JACK_VALUE));
+        builder.setNeutralButton(R.string.cancel, null);
+        AlertDialog dialog = builder.show();
+        // -10 est interdit sous 10
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(score >= GameEngine.TEN);
     }
 
     // le Master a fermé la table

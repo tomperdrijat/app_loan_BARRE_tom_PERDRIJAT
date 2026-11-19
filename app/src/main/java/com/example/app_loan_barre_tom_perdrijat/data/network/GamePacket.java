@@ -23,6 +23,7 @@ public class GamePacket {
 
     // PLAY_CARD : cardIndex vient du joueur, playerIndex est mis par le serveur
     private int cardIndex;
+    private int choice;
     private int playerIndex;
 
     public GamePacket(EventType type) {
@@ -129,6 +130,15 @@ public class GamePacket {
 
     public void setCardIndex(int cardIndex) {
         this.cardIndex = cardIndex;
+    }
+
+    // +10 ou -10 pour le Valet, score choisi pour le Joker
+    public int getChoice() {
+        return choice;
+    }
+
+    public void setChoice(int choice) {
+        this.choice = choice;
     }
 
     public int getPlayerIndex() {
