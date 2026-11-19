@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -165,19 +166,19 @@ public class HandFragment extends Fragment {
         refreshSelection();
     }
 
-    // le Valet demande un choix avant d'être posé, le Joker n'est pas encore fait
+    // le Valet et le Joker demandent un choix avant d'être posés
     private void playSelected() {
         Card card = hand.get(selected);
         if (card.getRank() == Card.JACK) {
             askJack();
         } else if (card.isJoker()) {
-            Toast.makeText(requireContext(), R.string.hand_soon, Toast.LENGTH_SHORT).show();
+            askJoker();
         } else {
             sendCard(0);
         }
     }
 
-    // choice : +10 ou -10 pour le Valet, 0 pour les autres cartes
+    // choice : +10 ou -10 pour le Valet, le score pour le Joker, 0 sinon
     private void sendCard(int choice) {
         viewModel.playCard(selected, choice);
         myTurn = false;
@@ -196,6 +197,35 @@ public class HandFragment extends Fragment {
         AlertDialog dialog = builder.show();
         // -10 est interdit sous 10
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(score >= GameEngine.TEN);
+    }
+
+    // écran 4.2
+    private void askJoker() {
+        View content = getLayoutInflater().inflate(R.layout.dialog_joker, null);
+        EditText input = content.findViewById(R.id.et_custom_score);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext());
+        builder.setTitle(R.string.joker_title);
+        builder.setView(content);
+        builder.setPositiveButton(R.string.joker_validate, null);
+        builder.setNeutralButton(R.string.cancel, null);
+        AlertDialog dialog = builder.show();
+        // Valider reste ouvert tant que le score n'est pas valide
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> checkJoker(dialog, input));
+    }
+
+    private void checkJoker(AlertDialog dialog, EditText input) {
+        String text = input.getText().toString().trim();
+        if (text.isEmpty()) {
+            input.setError(getString(R.string.joker_error, GameEngine.MAX_SCORE));
+            return;
+        }
+        int chosen = Integer.parseInt(text);
+        if (chosen > GameEngine.MAX_SCORE) {
+            input.setError(getString(R.string.joker_error, GameEngine.MAX_SCORE));
+            return;
+        }
+        dialog.dismiss();
+        sendCard(chosen);
     }
 
     // le Master a fermé la table
