@@ -132,7 +132,19 @@
     <string name="hand_play">Play the card</string>
     <string name="hand_sips">Sips drunk: %1$d</string>
     <string name="hand_round_over">Round over: %1$s reached %2$d</string>
-    <string name="hand_soon">The Jack and the Joker are coming soon.</string>
     <string name="hand_leave_title">Leave the game?</string>
     <string name="hand_leave_message">You will not be able to come back to this game.</string>
+
+    <string name="jack_title">Jack</string>
+    <string name="jack_message">Current score: %1$d. Add or remove 10?</string>
+    <string name="jack_plus">+10</string>
+    <string name="jack_minus">-10</string>
+    <string name="joker_title">Joker</string>
+    <string name="joker_hint">Score from 0 to 98</string>
+    <string name="joker_validate">Confirm</string>
+    <string name="joker_error">Enter a score from 0 to %1$d</string>
+    <string name="joker_kamikaze">Kamikaze 98</string>
+    <string name="kamikaze_title">Kamikaze</string>
+    <string name="kamikaze_message">The score goes to %1$d and the round ends. Confirm?</string>
+    <string name="kamikaze_confirm">Confirm</string>
 </resources>

@@ -81,12 +81,13 @@ public class PlayerClient extends WebSocketClient {
         }
     }
 
-    public void sendPlayCard(int cardIndex) {
+    public void sendPlayCard(int cardIndex, int choice) {
         if (!isOpen()) {
             return;
         }
         GamePacket packet = new GamePacket(EventType.PLAY_CARD);
         packet.setCardIndex(cardIndex);
+        packet.setChoice(choice);
         send(gson.toJson(packet));
     }
 

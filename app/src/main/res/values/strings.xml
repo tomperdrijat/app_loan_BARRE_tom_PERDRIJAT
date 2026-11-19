@@ -139,7 +139,19 @@
     <string name="hand_play">Poser la carte</string>
     <string name="hand_sips">Gorgées bues : %1$d</string>
     <string name="hand_round_over">Manche terminée : %1$s a atteint %2$d</string>
-    <string name="hand_soon">Le Valet et le Joker arrivent bientôt.</string>
     <string name="hand_leave_title">Quitter la partie ?</string>
     <string name="hand_leave_message">Tu ne pourras pas revenir dans cette partie.</string>
+
+    <string name="jack_title">Valet</string>
+    <string name="jack_message">Score actuel : %1$d. Tu veux ajouter ou retirer 10 ?</string>
+    <string name="jack_plus">+10</string>
+    <string name="jack_minus">-10</string>
+    <string name="joker_title">Joker</string>
+    <string name="joker_hint">Score de 0 à 98</string>
+    <string name="joker_validate">Valider</string>
+    <string name="joker_error">Entre un score de 0 à %1$d</string>
+    <string name="joker_kamikaze">Kamikaze 98</string>
+    <string name="kamikaze_title">Kamikaze</string>
+    <string name="kamikaze_message">Le score passe à %1$d et la manche se termine. Confirmer ?</string>
+    <string name="kamikaze_confirm">Confirmer</string>
 </resources>
