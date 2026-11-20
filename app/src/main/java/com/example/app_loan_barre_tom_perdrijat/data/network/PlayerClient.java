@@ -91,6 +91,15 @@ public class PlayerClient extends WebSocketClient {
         send(gson.toJson(packet));
     }
 
+    public void sendGiveSips(List<Integer> amounts) {
+        if (!isOpen()) {
+            return;
+        }
+        GamePacket packet = new GamePacket(EventType.GIVE_SIPS);
+        packet.setAmounts(amounts);
+        send(gson.toJson(packet));
+    }
+
     // le joueur part de lui-même : on n'envoie plus rien à l'écran
     public synchronized void leave() {
         finished = true;

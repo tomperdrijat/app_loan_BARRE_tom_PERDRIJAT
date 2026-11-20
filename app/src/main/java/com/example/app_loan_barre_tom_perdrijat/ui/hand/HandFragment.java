@@ -34,6 +34,7 @@ public class HandFragment extends Fragment {
 
     private static final float DISABLED_ALPHA = 0.4f;
     private static final int RAISE_DP = 16;
+    private static final int DRINK_MS = 4000;
 
     private FragmentHandBinding binding;
     private LobbyClientViewModel viewModel;
@@ -43,6 +44,7 @@ public class HandFragment extends Fragment {
     private boolean myTurn = false;
     private int score;
     private int selected = -1;
+    private AlertDialog drinkDialog;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -81,6 +83,7 @@ public class HandFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        closeDrinkDialog();
         binding = null;
     }
 
@@ -99,6 +102,40 @@ public class HandFragment extends Fragment {
         if (packet.isEveryoneDrinks()) {
             binding.llAlert.setVisibility(View.VISIBLE);
         }
+        if (packet.getDrinkSips() > 0) {
+            showDrink(packet);
+        }
+        if (packet.isDistributing()) {
+            NavHostFragment.findNavController(this).navigate(R.id.action_hand_to_distribute);
+        }
+    }
+
+    // écran 3.4 : le joueur doit boire, la fenêtre se ferme seule après 4 s
+    private void showDrink(GamePacket packet) {
+        String message;
+        if (packet.getDrinkFrom() == null || packet.getDrinkFrom().isEmpty()) {
+            message = getString(R.string.drink_cross, packet.getDrinkSips(), packet.getScore());
+        } else {
+            message = getString(R.string.drink_received, packet.getDrinkFrom(), packet.getDrinkSips());
+        }
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext());
+        builder.setTitle(R.string.drink_title);
+        builder.setMessage(message);
+        builder.setPositiveButton(R.string.alert_ok, null);
+        closeDrinkDialog();
+        drinkDialog = builder.show();
+        binding.getRoot().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                closeDrinkDialog();
+            }
+        }, DRINK_MS);
+    }
+
+    private void closeDrinkDialog() {
+        if (drinkDialog != null && drinkDialog.isShowing()) {
+            drinkDialog.dismiss();
+        }
     }
 
     private void showHeader(GamePacket packet) {
@@ -115,6 +152,8 @@ public class HandFragment extends Fragment {
         } else if (myTurn) {
             binding.tvTurn.setText(R.string.hand_your_turn);
             color = ContextCompat.getColor(requireContext(), R.color.green);
+        } else if (packet.getPendingSips() > 0) {
+            binding.tvTurn.setText(getString(R.string.hand_distributing, packet.getActivePlayer(), packet.getPendingSips()));
         } else {
             binding.tvTurn.setText(getString(R.string.hand_turn_of, packet.getActivePlayer()));
         }

@@ -21,6 +21,18 @@ public class GamePacket {
     private boolean everyoneDrinks;
     private boolean roundOver;
 
+    // STATE : pour la distribution des gorgées (players = noms dans l'ordre de la table)
+    private int seat;
+    private int pendingSips;
+    private boolean distributing;
+
+    // STATE : gorgées à boire tout de suite (drinkFrom vide = dizaine franchie)
+    private int drinkSips;
+    private String drinkFrom;
+
+    // GIVE_SIPS : gorgées données à chaque joueur, dans l'ordre de la table
+    private List<Integer> amounts;
+
     // PLAY_CARD : cardIndex vient du joueur, playerIndex est mis par le serveur
     private int cardIndex;
     private int choice;
@@ -139,6 +151,57 @@ public class GamePacket {
 
     public void setChoice(int choice) {
         this.choice = choice;
+    }
+
+    // place du joueur à la table
+    public int getSeat() {
+        return seat;
+    }
+
+    public void setSeat(int seat) {
+        this.seat = seat;
+    }
+
+    public int getPendingSips() {
+        return pendingSips;
+    }
+
+    public void setPendingSips(int pendingSips) {
+        this.pendingSips = pendingSips;
+    }
+
+    // vrai pour le joueur qui doit distribuer ses gorgées
+    public boolean isDistributing() {
+        return distributing;
+    }
+
+    public void setDistributing(boolean distributing) {
+        this.distributing = distributing;
+    }
+
+    public int getDrinkSips() {
+        return drinkSips;
+    }
+
+    public void setDrinkSips(int drinkSips) {
+        this.drinkSips = drinkSips;
+    }
+
+    // nom du joueur qui donne les gorgées, vide si le joueur boit à cause d'une dizaine
+    public String getDrinkFrom() {
+        return drinkFrom;
+    }
+
+    public void setDrinkFrom(String drinkFrom) {
+        this.drinkFrom = drinkFrom;
+    }
+
+    public List<Integer> getAmounts() {
+        return amounts;
+    }
+
+    public void setAmounts(List<Integer> amounts) {
+        this.amounts = amounts;
     }
 
     public int getPlayerIndex() {

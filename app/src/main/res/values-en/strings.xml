@@ -147,4 +147,13 @@
     <string name="kamikaze_title">Kamikaze</string>
     <string name="kamikaze_message">The score goes to %1$d and the round ends. Confirm?</string>
     <string name="kamikaze_confirm">Confirm</string>
+    <string name="distribute_title">Give out your sips</string>
+    <string name="distribute_left">%1$d sips left to give</string>
+    <string name="distribute_validate">Confirm</string>
+    <string name="distribute_plus">+</string>
+    <string name="distribute_minus">-</string>
+    <string name="hand_distributing">%1$s is giving %2$d sips</string>
+    <string name="drink_title">You drink!</string>
+    <string name="drink_cross">Ten crossed: %1$d sips (score %2$d)</string>
+    <string name="drink_received">%1$s gives you %2$d sips</string>
 </resources>
