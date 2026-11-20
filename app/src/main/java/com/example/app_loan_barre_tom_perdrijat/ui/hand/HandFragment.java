@@ -99,6 +99,9 @@ public class HandFragment extends Fragment {
         if (packet.isEveryoneDrinks()) {
             binding.llAlert.setVisibility(View.VISIBLE);
         }
+        if (packet.isDistributing()) {
+            NavHostFragment.findNavController(this).navigate(R.id.action_hand_to_distribute);
+        }
     }
 
     private void showHeader(GamePacket packet) {
@@ -115,6 +118,8 @@ public class HandFragment extends Fragment {
         } else if (myTurn) {
             binding.tvTurn.setText(R.string.hand_your_turn);
             color = ContextCompat.getColor(requireContext(), R.color.green);
+        } else if (packet.getPendingSips() > 0) {
+            binding.tvTurn.setText(getString(R.string.hand_distributing, packet.getActivePlayer(), packet.getPendingSips()));
         } else {
             binding.tvTurn.setText(getString(R.string.hand_turn_of, packet.getActivePlayer()));
         }

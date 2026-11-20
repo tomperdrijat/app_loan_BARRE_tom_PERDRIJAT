@@ -154,4 +154,10 @@
     <string name="kamikaze_title">Kamikaze</string>
     <string name="kamikaze_message">Le score passe à %1$d et la manche se termine. Confirmer ?</string>
     <string name="kamikaze_confirm">Confirmer</string>
+    <string name="distribute_title">Distribue tes gorgées</string>
+    <string name="distribute_left">Il te reste %1$d gorgées à donner</string>
+    <string name="distribute_validate">Valider</string>
+    <string name="distribute_plus">+</string>
+    <string name="distribute_minus">-</string>
+    <string name="hand_distributing">%1$s distribue %2$d gorgées</string>
 </resources>

@@ -121,7 +121,16 @@
     <fragment
         android:id="@+id/handFragment"
         android:name="com.example.app_loan_barre_tom_perdrijat.ui.hand.HandFragment"
-        android:label="HandFragment" />
+        android:label="HandFragment">
+        <action
+            android:id="@+id/action_hand_to_distribute"
+            app:destination="@id/distributeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/distributeFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.hand.DistributeFragment"
+        android:label="DistributeFragment" />
 
     <fragment
         android:id="@+id/settingsFragment"
