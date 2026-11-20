@@ -49,6 +49,12 @@ public class LobbyClientViewModel extends ViewModel {
         }
     }
 
+    public void replay() {
+        if (client != null) {
+            client.sendReplay();
+        }
+    }
+
     public void connect(String url, String pseudo) {
         leave();
         try {

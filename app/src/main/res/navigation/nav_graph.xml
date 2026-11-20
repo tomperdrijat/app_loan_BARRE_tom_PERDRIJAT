@@ -142,12 +142,28 @@
         <action
             android:id="@+id/action_hand_to_distribute"
             app:destination="@id/distributeFragment" />
+        <action
+            android:id="@+id/action_hand_to_player_over"
+            app:destination="@id/playerOverFragment"
+            app:popUpTo="@id/handFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
         android:id="@+id/distributeFragment"
         android:name="com.example.app_loan_barre_tom_perdrijat.ui.hand.DistributeFragment"
         android:label="DistributeFragment" />
+
+    <fragment
+        android:id="@+id/playerOverFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.hand.PlayerOverFragment"
+        android:label="PlayerOverFragment">
+        <action
+            android:id="@+id/action_player_over_to_deal"
+            app:destination="@id/dealFragment"
+            app:popUpTo="@id/playerOverFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/settingsFragment"

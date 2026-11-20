@@ -7,5 +7,6 @@ public enum EventType {
     GAME_START,
     STATE,
     PLAY_CARD,
-    GIVE_SIPS
+    GIVE_SIPS,
+    REPLAY
 }

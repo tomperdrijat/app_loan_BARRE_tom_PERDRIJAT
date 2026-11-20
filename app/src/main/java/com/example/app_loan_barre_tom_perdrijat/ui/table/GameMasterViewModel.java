@@ -83,9 +83,16 @@ public class GameMasterViewModel extends ViewModel {
         table.setValue(engine);
     }
 
-    // un joueur demande à poser une carte
+    // un joueur demande à poser une carte, à distribuer ses gorgées ou à rejouer
     public void onRequest(GamePacket packet) {
-        if (packet == null || packet.getPlayerIndex() != engine.getCurrentPlayer()) {
+        if (packet == null) {
+            return;
+        }
+        if (packet.getType() == EventType.REPLAY) {
+            replay();
+            return;
+        }
+        if (packet.getPlayerIndex() != engine.getCurrentPlayer()) {
             return;
         }
         if (packet.getType() == EventType.GIVE_SIPS) {

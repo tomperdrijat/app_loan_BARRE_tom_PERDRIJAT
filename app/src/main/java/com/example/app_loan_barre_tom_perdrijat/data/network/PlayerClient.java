@@ -100,6 +100,12 @@ public class PlayerClient extends WebSocketClient {
         send(gson.toJson(packet));
     }
 
+    public void sendReplay() {
+        if (isOpen()) {
+            send(gson.toJson(new GamePacket(EventType.REPLAY)));
+        }
+    }
+
     // le joueur part de lui-même : on n'envoie plus rien à l'écran
     public synchronized void leave() {
         finished = true;

@@ -108,6 +108,9 @@ public class HandFragment extends Fragment {
         if (packet.isDistributing()) {
             NavHostFragment.findNavController(this).navigate(R.id.action_hand_to_distribute);
         }
+        if (packet.isRoundOver()) {
+            NavHostFragment.findNavController(this).navigate(R.id.action_hand_to_player_over);
+        }
     }
 
     // écran 3.4 : le joueur doit boire, la fenêtre se ferme seule après 4 s
