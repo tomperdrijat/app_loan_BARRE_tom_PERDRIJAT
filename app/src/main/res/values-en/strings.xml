@@ -153,4 +153,7 @@
     <string name="distribute_plus">+</string>
     <string name="distribute_minus">-</string>
     <string name="hand_distributing">%1$s is giving %2$d sips</string>
+    <string name="drink_title">You drink!</string>
+    <string name="drink_cross">Ten crossed: %1$d sips (score %2$d)</string>
+    <string name="drink_received">%1$s gives you %2$d sips</string>
 </resources>

@@ -22,6 +22,10 @@ public class GameMasterViewModel extends ViewModel {
     private GameEngine engine = new GameEngine();
     private GameServer server;
     private String lastPlayer = "";
+
+    // gorgées à faire boire à chaque joueur, envoyées une seule fois dans le prochain STATE
+    private int[] drinkSips = new int[0];
+    private String[] drinkFrom = new String[0];
     private MutableLiveData<GameEngine> table = new MutableLiveData<>();
 
     // l'écran observe le moteur : il est renvoyé à chaque changement
@@ -47,6 +51,7 @@ public class GameMasterViewModel extends ViewModel {
         if (!engine.startGame(names)) {
             return false;
         }
+        resetNotices();
         server.sendToAll(new GamePacket(EventType.GAME_START));
         return true;
     }
@@ -84,7 +89,9 @@ public class GameMasterViewModel extends ViewModel {
             return;
         }
         lastPlayer = name;
+        drinkSips[packet.getPlayerIndex()] = result.getSipsToDrink();
         sendStates();
+        resetNotices();
         table.setValue(engine);
     }
 
@@ -93,13 +100,27 @@ public class GameMasterViewModel extends ViewModel {
         if (!isDistributionValid(amounts)) {
             return;
         }
+        String giver = engine.getPlayers().get(engine.getCurrentPlayer()).getName();
         for (int i = 0; i < amounts.size(); i++) {
             if (amounts.get(i) > 0) {
                 engine.giveSips(i, amounts.get(i));
+                drinkSips[i] = amounts.get(i);
+                drinkFrom[i] = giver;
             }
         }
         sendStates();
+        resetNotices();
         table.setValue(engine);
+    }
+
+    // plus aucune gorgée à annoncer
+    private void resetNotices() {
+        int count = engine.getPlayers().size();
+        drinkSips = new int[count];
+        drinkFrom = new String[count];
+        for (int i = 0; i < count; i++) {
+            drinkFrom[i] = "";
+        }
     }
 
     private boolean isDistributionValid(List<Integer> amounts) {
@@ -156,6 +177,8 @@ public class GameMasterViewModel extends ViewModel {
         packet.setPlayers(getNames());
         packet.setPendingSips(engine.getPendingSips());
         packet.setDistributing(state == GameState.AWAITING_DISTRIBUTION && engine.getCurrentPlayer() == seat);
+        packet.setDrinkSips(drinkSips[seat]);
+        packet.setDrinkFrom(drinkFrom[seat]);
         return packet;
     }
 }

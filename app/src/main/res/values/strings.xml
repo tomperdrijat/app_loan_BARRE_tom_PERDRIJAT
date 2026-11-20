@@ -160,4 +160,7 @@
     <string name="distribute_plus">+</string>
     <string name="distribute_minus">-</string>
     <string name="hand_distributing">%1$s distribue %2$d gorgées</string>
+    <string name="drink_title">Tu bois !</string>
+    <string name="drink_cross">Dizaine franchie : %1$d gorgées (score %2$d)</string>
+    <string name="drink_received">%1$s te donne %2$d gorgées</string>
 </resources>

@@ -26,6 +26,10 @@ public class GamePacket {
     private int pendingSips;
     private boolean distributing;
 
+    // STATE : gorgées à boire tout de suite (drinkFrom vide = dizaine franchie)
+    private int drinkSips;
+    private String drinkFrom;
+
     // GIVE_SIPS : gorgées données à chaque joueur, dans l'ordre de la table
     private List<Integer> amounts;
 
@@ -173,6 +177,23 @@ public class GamePacket {
 
     public void setDistributing(boolean distributing) {
         this.distributing = distributing;
+    }
+
+    public int getDrinkSips() {
+        return drinkSips;
+    }
+
+    public void setDrinkSips(int drinkSips) {
+        this.drinkSips = drinkSips;
+    }
+
+    // nom du joueur qui donne les gorgées, vide si le joueur boit à cause d'une dizaine
+    public String getDrinkFrom() {
+        return drinkFrom;
+    }
+
+    public void setDrinkFrom(String drinkFrom) {
+        this.drinkFrom = drinkFrom;
     }
 
     public List<Integer> getAmounts() {
