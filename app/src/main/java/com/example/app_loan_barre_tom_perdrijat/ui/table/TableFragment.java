@@ -77,6 +77,10 @@ public class TableFragment extends Fragment {
     }
 
     private void showTable(GameEngine engine) {
+        if (engine.getState() == GameState.ROUND_SUMMARY) {
+            NavHostFragment.findNavController(this).navigate(R.id.action_table_to_over);
+            return;
+        }
         binding.tvScore.setText(String.valueOf(engine.getScore()));
         binding.tvDeck.setText(getString(R.string.table_deck, engine.getDeckSize()));
         showDirection(engine.getDirection());
@@ -111,9 +115,7 @@ public class TableFragment extends Fragment {
     private void showInfo(GameEngine engine) {
         GameState state = engine.getState();
         Player active = engine.getPlayers().get(engine.getCurrentPlayer());
-        if (state == GameState.ROUND_SUMMARY) {
-            binding.tvInfo.setText(getString(R.string.table_round_over, active.getName(), engine.getScore()));
-        } else if (state == GameState.AWAITING_DISTRIBUTION) {
+        if (state == GameState.AWAITING_DISTRIBUTION) {
             binding.tvInfo.setText(getString(R.string.table_distribution, active.getName(), engine.getPendingSips()));
         } else {
             binding.tvInfo.setText("");

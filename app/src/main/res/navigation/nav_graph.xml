@@ -83,7 +83,24 @@
     <fragment
         android:id="@+id/tableFragment"
         android:name="com.example.app_loan_barre_tom_perdrijat.ui.table.TableFragment"
-        android:label="TableFragment" />
+        android:label="TableFragment">
+        <action
+            android:id="@+id/action_table_to_over"
+            app:destination="@id/gameOverFragment"
+            app:popUpTo="@id/tableFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameOverFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.table.GameOverFragment"
+        android:label="GameOverFragment">
+        <action
+            android:id="@+id/action_over_to_launch"
+            app:destination="@id/launchFragment"
+            app:popUpTo="@id/gameOverFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/scannerFragment"

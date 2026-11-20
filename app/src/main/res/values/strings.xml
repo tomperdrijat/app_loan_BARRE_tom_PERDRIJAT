@@ -163,4 +163,8 @@
     <string name="drink_title">Tu bois !</string>
     <string name="drink_cross">Dizaine franchie : %1$d gorgées (score %2$d)</string>
     <string name="drink_received">%1$s te donne %2$d gorgées</string>
+    <string name="over_title">Partie terminée</string>
+    <string name="over_replay">Rejouer</string>
+    <string name="over_quit">Quitter</string>
+    <string name="over_empty">Il n\'y a aucun joueur à la table</string>
 </resources>

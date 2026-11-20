@@ -56,6 +56,18 @@ public class GameMasterViewModel extends ViewModel {
         return true;
     }
 
+    // nouvelle manche avec les joueurs encore connectés, seulement après la fin d'une manche
+    public boolean replay() {
+        if (engine.getState() != GameState.ROUND_SUMMARY) {
+            return false;
+        }
+        boolean started = startGame(server);
+        if (started) {
+            table.setValue(engine);
+        }
+        return started;
+    }
+
     // tire la carte d'amorce une seule fois et envoie les mains aux joueurs
     public Card drawStartCard() {
         if (engine.getStartCard() == null) {
