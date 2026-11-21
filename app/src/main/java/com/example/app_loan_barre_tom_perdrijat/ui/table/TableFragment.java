@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.app_loan_barre_tom_perdrijat.R;
+import com.example.app_loan_barre_tom_perdrijat.data.network.GamePacket;
 import com.example.app_loan_barre_tom_perdrijat.databinding.FragmentTableBinding;
 import com.example.app_loan_barre_tom_perdrijat.engine.Card;
 import com.example.app_loan_barre_tom_perdrijat.engine.GameEngine;
@@ -50,7 +51,7 @@ public class TableFragment extends Fragment {
         binding.rvPlayers.setAdapter(adapter);
 
         gameViewModel.getTable().observe(getViewLifecycleOwner(), engine -> showTable(engine));
-        lobbyViewModel.getRequests().observe(getViewLifecycleOwner(), packet -> gameViewModel.onRequest(packet));
+        lobbyViewModel.getRequests().observe(getViewLifecycleOwner(), packet -> handleRequest(packet));
 
         OnBackPressedCallback callback = new OnBackPressedCallback(true) {
             @Override
@@ -74,6 +75,14 @@ public class TableFragment extends Fragment {
             return new GridLayoutManager(requireContext(), ROWS, RecyclerView.HORIZONTAL, false);
         }
         return new LinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
+    }
+
+    private void handleRequest(GamePacket packet) {
+        if (packet == null) {
+            return;
+        }
+        gameViewModel.onRequest(packet);
+        lobbyViewModel.clearRequest();
     }
 
     private void showTable(GameEngine engine) {

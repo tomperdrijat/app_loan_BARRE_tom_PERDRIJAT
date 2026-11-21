@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.app_loan_barre_tom_perdrijat.R;
+import com.example.app_loan_barre_tom_perdrijat.data.network.GamePacket;
 import com.example.app_loan_barre_tom_perdrijat.databinding.FragmentGameOverBinding;
 import com.example.app_loan_barre_tom_perdrijat.engine.GameEngine;
 import com.example.app_loan_barre_tom_perdrijat.engine.GameState;
@@ -44,7 +45,7 @@ public class GameOverFragment extends Fragment {
         binding.btnReplay.setOnClickListener(v -> replay());
         binding.btnQuit.setOnClickListener(v -> quit());
         gameViewModel.getTable().observe(getViewLifecycleOwner(), table -> checkTable(table));
-        lobbyViewModel.getRequests().observe(getViewLifecycleOwner(), packet -> gameViewModel.onRequest(packet));
+        lobbyViewModel.getRequests().observe(getViewLifecycleOwner(), packet -> handleRequest(packet));
 
         OnBackPressedCallback callback = new OnBackPressedCallback(true) {
             @Override
@@ -59,6 +60,14 @@ public class GameOverFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    private void handleRequest(GamePacket packet) {
+        if (packet == null) {
+            return;
+        }
+        gameViewModel.onRequest(packet);
+        lobbyViewModel.clearRequest();
     }
 
     private void replay() {
