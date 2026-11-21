@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Le 98</string>
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
 
@@ -156,4 +157,8 @@
     <string name="drink_title">You drink!</string>
     <string name="drink_cross">Ten crossed: %1$d sips (score %2$d)</string>
     <string name="drink_received">%1$s gives you %2$d sips</string>
+    <string name="over_title">Game over</string>
+    <string name="over_replay">Play again</string>
+    <string name="over_quit">Quit</string>
+    <string name="over_empty">There are no players at the table</string>
 </resources>

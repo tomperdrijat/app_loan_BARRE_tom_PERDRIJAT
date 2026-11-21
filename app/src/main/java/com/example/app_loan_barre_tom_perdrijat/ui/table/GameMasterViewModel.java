@@ -56,6 +56,18 @@ public class GameMasterViewModel extends ViewModel {
         return true;
     }
 
+    // nouvelle manche avec les joueurs encore connectés, seulement après la fin d'une manche
+    public boolean replay() {
+        if (engine.getState() != GameState.ROUND_SUMMARY) {
+            return false;
+        }
+        boolean started = startGame(server);
+        if (started) {
+            table.setValue(engine);
+        }
+        return started;
+    }
+
     // tire la carte d'amorce une seule fois et envoie les mains aux joueurs
     public Card drawStartCard() {
         if (engine.getStartCard() == null) {
@@ -71,9 +83,16 @@ public class GameMasterViewModel extends ViewModel {
         table.setValue(engine);
     }
 
-    // un joueur demande à poser une carte
+    // un joueur demande à poser une carte, à distribuer ses gorgées ou à rejouer
     public void onRequest(GamePacket packet) {
-        if (packet == null || packet.getPlayerIndex() != engine.getCurrentPlayer()) {
+        if (packet == null) {
+            return;
+        }
+        if (packet.getType() == EventType.REPLAY) {
+            replay();
+            return;
+        }
+        if (packet.getPlayerIndex() != engine.getCurrentPlayer()) {
             return;
         }
         if (packet.getType() == EventType.GIVE_SIPS) {

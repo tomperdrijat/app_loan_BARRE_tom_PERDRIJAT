@@ -65,7 +65,8 @@ public class GameServer extends WebSocketServer {
         }
         if (packet.getType() == EventType.JOIN) {
             addPlayer(conn, packet.getPseudo());
-        } else if (packet.getType() == EventType.PLAY_CARD || packet.getType() == EventType.GIVE_SIPS) {
+        } else if (packet.getType() == EventType.PLAY_CARD || packet.getType() == EventType.GIVE_SIPS
+                || packet.getType() == EventType.REPLAY) {
             askPlay(conn, packet);
         }
     }
