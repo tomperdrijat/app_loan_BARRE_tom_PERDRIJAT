@@ -57,7 +57,7 @@
     <string name="settings_language_sub">Français, English</string>
     <string name="settings_theme">Dark theme</string>
     <string name="settings_theme_sub">Dark or light background</string>
-    <string name="settings_version">The 98, version 2.0.0</string>
+    <string name="settings_version">The 98, version 3.0.0</string>
 
     <string name="account_title">My account</string>
     <string name="account_local">Local account, no sign-up</string>
