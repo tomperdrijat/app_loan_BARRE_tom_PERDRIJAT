@@ -44,6 +44,7 @@ public class GameOverFragment extends Fragment {
         binding.btnReplay.setOnClickListener(v -> replay());
         binding.btnQuit.setOnClickListener(v -> quit());
         gameViewModel.getTable().observe(getViewLifecycleOwner(), table -> checkTable(table));
+        lobbyViewModel.getRequests().observe(getViewLifecycleOwner(), packet -> gameViewModel.onRequest(packet));
 
         OnBackPressedCallback callback = new OnBackPressedCallback(true) {
             @Override
