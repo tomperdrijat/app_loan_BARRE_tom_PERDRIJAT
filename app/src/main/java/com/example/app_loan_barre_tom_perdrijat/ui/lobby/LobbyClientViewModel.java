@@ -37,9 +37,21 @@ public class LobbyClientViewModel extends ViewModel {
         return game;
     }
 
-    public void playCard(int cardIndex) {
+    public void playCard(int cardIndex, int choice) {
         if (client != null) {
-            client.sendPlayCard(cardIndex);
+            client.sendPlayCard(cardIndex, choice);
+        }
+    }
+
+    public void giveSips(List<Integer> amounts) {
+        if (client != null) {
+            client.sendGiveSips(amounts);
+        }
+    }
+
+    public void replay() {
+        if (client != null) {
+            client.sendReplay();
         }
     }
 

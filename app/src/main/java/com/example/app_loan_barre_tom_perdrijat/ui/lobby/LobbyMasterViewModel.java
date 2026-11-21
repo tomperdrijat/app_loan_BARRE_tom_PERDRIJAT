@@ -31,6 +31,11 @@ public class LobbyMasterViewModel extends ViewModel {
         return requests;
     }
 
+    // la demande est traitée : le prochain écran ne doit pas la recevoir une seconde fois
+    public void clearRequest() {
+        requests.setValue(null);
+    }
+
     public GameServer getServer() {
         return server;
     }

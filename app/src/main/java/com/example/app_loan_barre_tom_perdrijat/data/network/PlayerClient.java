@@ -81,13 +81,29 @@ public class PlayerClient extends WebSocketClient {
         }
     }
 
-    public void sendPlayCard(int cardIndex) {
+    public void sendPlayCard(int cardIndex, int choice) {
         if (!isOpen()) {
             return;
         }
         GamePacket packet = new GamePacket(EventType.PLAY_CARD);
         packet.setCardIndex(cardIndex);
+        packet.setChoice(choice);
         send(gson.toJson(packet));
+    }
+
+    public void sendGiveSips(List<Integer> amounts) {
+        if (!isOpen()) {
+            return;
+        }
+        GamePacket packet = new GamePacket(EventType.GIVE_SIPS);
+        packet.setAmounts(amounts);
+        send(gson.toJson(packet));
+    }
+
+    public void sendReplay() {
+        if (isOpen()) {
+            send(gson.toJson(new GamePacket(EventType.REPLAY)));
+        }
     }
 
     // le joueur part de lui-même : on n'envoie plus rien à l'écran

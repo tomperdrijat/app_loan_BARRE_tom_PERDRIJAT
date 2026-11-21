@@ -6,5 +6,7 @@ public enum EventType {
     TABLE_FULL,
     GAME_START,
     STATE,
-    PLAY_CARD
+    PLAY_CARD,
+    GIVE_SIPS,
+    REPLAY
 }

@@ -34,7 +34,73 @@
     <fragment
         android:id="@+id/lobbyMasterFragment"
         android:name="com.example.app_loan_barre_tom_perdrijat.ui.lobby.LobbyMasterFragment"
-        android:label="LobbyMasterFragment" />
+        android:label="LobbyMasterFragment">
+        <action
+            android:id="@+id/action_lobby_master_to_launch"
+            app:destination="@id/launchFragment"
+            app:popUpTo="@id/lobbyMasterFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/launchFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.table.LaunchFragment"
+        android:label="LaunchFragment">
+        <action
+            android:id="@+id/action_launch_to_start_card"
+            app:destination="@id/startCardFragment"
+            app:popUpTo="@id/launchFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/startCardFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.table.StartCardFragment"
+        android:label="StartCardFragment">
+        <action
+            android:id="@+id/action_start_card_to_alert"
+            app:destination="@id/startAlertFragment"
+            app:popUpTo="@id/startCardFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_start_card_to_table"
+            app:destination="@id/tableFragment"
+            app:popUpTo="@id/startCardFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/startAlertFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.table.StartAlertFragment"
+        android:label="StartAlertFragment">
+        <action
+            android:id="@+id/action_alert_to_table"
+            app:destination="@id/tableFragment"
+            app:popUpTo="@id/startAlertFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/tableFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.table.TableFragment"
+        android:label="TableFragment">
+        <action
+            android:id="@+id/action_table_to_over"
+            app:destination="@id/gameOverFragment"
+            app:popUpTo="@id/tableFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameOverFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.table.GameOverFragment"
+        android:label="GameOverFragment">
+        <action
+            android:id="@+id/action_over_to_launch"
+            app:destination="@id/launchFragment"
+            app:popUpTo="@id/gameOverFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/scannerFragment"
@@ -50,7 +116,54 @@
     <fragment
         android:id="@+id/lobbyClientFragment"
         android:name="com.example.app_loan_barre_tom_perdrijat.ui.lobby.LobbyClientFragment"
-        android:label="LobbyClientFragment" />
+        android:label="LobbyClientFragment">
+        <action
+            android:id="@+id/action_lobby_client_to_deal"
+            app:destination="@id/dealFragment"
+            app:popUpTo="@id/lobbyClientFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dealFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.hand.DealFragment"
+        android:label="DealFragment">
+        <action
+            android:id="@+id/action_deal_to_hand"
+            app:destination="@id/handFragment"
+            app:popUpTo="@id/dealFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/handFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.hand.HandFragment"
+        android:label="HandFragment">
+        <action
+            android:id="@+id/action_hand_to_distribute"
+            app:destination="@id/distributeFragment" />
+        <action
+            android:id="@+id/action_hand_to_player_over"
+            app:destination="@id/playerOverFragment"
+            app:popUpTo="@id/handFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/distributeFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.hand.DistributeFragment"
+        android:label="DistributeFragment" />
+
+    <fragment
+        android:id="@+id/playerOverFragment"
+        android:name="com.example.app_loan_barre_tom_perdrijat.ui.hand.PlayerOverFragment"
+        android:label="PlayerOverFragment">
+        <action
+            android:id="@+id/action_player_over_to_deal"
+            app:destination="@id/dealFragment"
+            app:popUpTo="@id/playerOverFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/settingsFragment"
