@@ -3,7 +3,7 @@
 Application Android de jeu de cartes de soirée, faite en Java avec Android Studio.
 Le but : remplacer le paquet de cartes par des téléphones. Une tablette sert de table de jeu et chaque joueur utilise son téléphone pour voir ses cartes.
 
-Projet de soutenance, réalisé par Loan Barre et Tom Perdrijat.
+Réalisé par Loan Barre et Tom Perdrijat.
 
 ## Le jeu
 
